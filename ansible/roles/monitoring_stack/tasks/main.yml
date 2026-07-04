@@ -1,0 +1,65 @@
+---
+- name: Download Prometheus
+  unarchive:
+    src: "https://github.com/prometheus/prometheus/releases/download/v{{ prometheus_version }}/prometheus-{{ prometheus_version }}.linux-amd64.tar.gz"
+    dest: /tmp
+    remote_src: yes
+
+- name: Install Prometheus binaries
+  copy:
+    src: "/tmp/prometheus-{{ prometheus_version }}.linux-amd64/{{ item }}"
+    dest: "/usr/local/bin/{{ item }}"
+    mode: '0755'
+    remote_src: yes
+  loop:
+    - prometheus
+    - promtool
+
+- name: Create Prometheus config dir
+  file:
+    path: /etc/prometheus
+    state: directory
+
+- name: Deploy Prometheus config with app + monitoring targets
+  template:
+    src: prometheus.yml.j2
+    dest: /etc/prometheus/prometheus.yml
+  notify: restart prometheus
+
+- name: Create Prometheus systemd service
+  copy:
+    dest: /etc/systemd/system/prometheus.service
+    content: |
+      [Unit]
+      Description=Prometheus
+      After=network.target
+
+      [Service]
+      User=nobody
+      ExecStart=/usr/local/bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/var/lib/prometheus/
+
+      [Install]
+      WantedBy=multi-user.target
+  notify: reload systemd and restart prometheus
+
+- name: Ensure Prometheus data dir exists
+  file:
+    path: /var/lib/prometheus
+    state: directory
+
+- name: Ensure Prometheus is enabled and running
+  systemd:
+    name: prometheus
+    enabled: yes
+    state: started
+
+- name: Install Grafana repo key and package
+  apt:
+    deb: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.deb
+  register: grafana_install
+
+- name: Ensure Grafana is enabled and running
+  systemd:
+    name: grafana-server
+    enabled: yes
+    state: started

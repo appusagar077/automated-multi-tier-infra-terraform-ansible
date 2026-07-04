@@ -1,0 +1,6 @@
+---
+app_name: todo-app
+app_repo_url: "https://github.com/sagar-smanjunath/todo-app.git"
+app_dir: /opt/todo-app
+app_entrypoint: index.js
+app_port: 3000

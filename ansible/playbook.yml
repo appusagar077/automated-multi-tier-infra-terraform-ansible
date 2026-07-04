@@ -1,0 +1,24 @@
+---
+- name: Harden all servers
+  hosts: app:monitoring
+  become: yes
+  roles:
+    - hardening
+
+- name: Install node_exporter on all servers
+  hosts: app:monitoring
+  become: yes
+  roles:
+    - node_exporter
+
+- name: Deploy app on app servers
+  hosts: app
+  become: yes
+  roles:
+    - nginx_app
+
+- name: Set up monitoring stack
+  hosts: monitoring
+  become: yes
+  roles:
+    - monitoring_stack

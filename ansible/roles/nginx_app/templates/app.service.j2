@@ -1,0 +1,15 @@
+[Unit]
+Description={{ app_name }} Node.js app
+After=network.target
+
+[Service]
+Type=simple
+User=deploy
+WorkingDirectory={{ app_dir }}
+ExecStart=/usr/bin/node {{ app_dir }}/{{ app_entrypoint }}
+Restart=on-failure
+Environment=PORT={{ app_port }}
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

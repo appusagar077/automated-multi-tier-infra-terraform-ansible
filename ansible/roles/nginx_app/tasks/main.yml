@@ -1,0 +1,53 @@
+---
+- name: Install Nginx, Node.js, npm, git
+  apt:
+    name:
+      - nginx
+      - nodejs
+      - npm
+      - git
+    state: present
+    update_cache: yes
+
+- name: Clone/update the app repo
+  git:
+    repo: "{{ app_repo_url }}"
+    dest: "{{ app_dir }}"
+    version: main
+    force: yes
+
+- name: Install app dependencies
+  npm:
+    path: "{{ app_dir }}"
+    production: yes
+
+- name: Create systemd service for the app
+  template:
+    src: app.service.j2
+    dest: /etc/systemd/system/{{ app_name }}.service
+  notify: reload systemd and restart app
+
+- name: Ensure app service is enabled and running
+  systemd:
+    name: "{{ app_name }}"
+    enabled: yes
+    state: started
+
+- name: Configure Nginx as reverse proxy
+  template:
+    src: nginx_app.conf.j2
+    dest: /etc/nginx/sites-available/{{ app_name }}
+  notify: reload nginx
+
+- name: Enable the Nginx site
+  file:
+    src: /etc/nginx/sites-available/{{ app_name }}
+    dest: /etc/nginx/sites-enabled/{{ app_name }}
+    state: link
+  notify: reload nginx
+
+- name: Remove default Nginx site
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: reload nginx
