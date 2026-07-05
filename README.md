@@ -32,7 +32,7 @@ lets each tool do the job it's actually good at.
    ```
    cd terraform/environments/dev
    terraform init
-   terraform apply -var="key_name=my-keypair" -var="my_ip=YOUR_IP/32" -var="db_password=..."
+   terraform apply -var="key_name=my-keypair" -var='allowed_ssh_cidrs=["YOUR_IP/32"]' -var="db_password=..."
    ```
    This also auto-generates `ansible/inventory/hosts.ini` from the
    real IPs via a `local_file` resource — no manual copy-pasting.
@@ -46,9 +46,13 @@ lets each tool do the job it's actually good at.
    deploys the app + Nginx on app servers, and sets up
    Prometheus/Grafana on the monitoring server.
 
-3. **Access:**
-   - App: `http://<alb_dns_name>` (from `terraform output alb_dns_name`)
-   - Grafana: `http://<monitoring_private_ip>:3000` (via SSH tunnel through bastion)
+3. ## Access
+
+- App: `http://auto-infra-alb-1580072983.ap-south-1.elb.amazonaws.com`
+- Bastion: `52.66.107.60`
+- App servers (private): `10.0.11.92`, `10.0.12.25`
+- Monitoring server (private): `10.0.11.141`
+- RDS endpoint: `auto-infra-db.ct8a4k4cqyir.ap-south-1.rds.amazonaws.com:5432`
 
 ## Repo structure
 
