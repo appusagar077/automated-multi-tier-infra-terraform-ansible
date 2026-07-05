@@ -83,22 +83,28 @@ Terraform handles **desired-state infrastructure** — Ansible handles **procedu
 ## 📸 Screenshots
 
 **App live, served through the ALB:**
-![App live](screenshots/app-live.png)
+![App live](screenshots/app-live.png) <img width="1920" height="1080" alt="app-live" src="https://github.com/user-attachments/assets/0a9c1889-8fcf-425b-9d72-164605e2041e" />
+
 
 **Terraform provisioning output:**
-![Terraform output](screenshots/terraform-output.png)
+![Terraform output](screenshots/terraform-output.png) <img width="1210" height="301" alt="terra-output" src="https://github.com/user-attachments/assets/81878d37-7c10-4948-ac6d-3c9c86ed14b6" />
+
 
 **Ansible configuration run — all hosts green:**
-![Ansible recap](screenshots/ansible-recap.png)
+![Ansible recap](screenshots/ansible-recap.png) <img width="1920" height="341" alt="ansible-conf" src="https://github.com/user-attachments/assets/cc18143c-03e1-46f4-94e4-6e7584cac644" />
+
 
 **EC2 instances — bastion, app servers, monitoring:**
-![EC2 instances](screenshots/ec2-instances.png)
+![EC2 instances](screenshots/ec2-instances.png) <img width="1920" height="1080" alt="terra-infra-pro" src="https://github.com/user-attachments/assets/ee1a177a-4a7e-4e77-9b3a-556def8281c7" />
+
 
 **ALB target group — healthy targets:**
-![Target group healthy](screenshots/alb-target-healthy.png)
+![Target group healthy](screenshots/alb-target-healthy.png) <img width="1920" height="1080" alt="tgs" src="https://github.com/user-attachments/assets/474312d5-356a-4021-888a-dd0796eed084" />
+
 
 **RDS database — available:**
-![RDS available](screenshots/rds-available.png)
+![RDS available](screenshots/rds-available.png) <img width="1920" height="1080" alt="rds" src="https://github.com/user-attachments/assets/2df5cc8c-2ece-4dfc-8795-0021430906bf" />
+
 
 ---
 
