@@ -8,9 +8,9 @@ variable "key_name" {
   type        = string
 }
 
-variable "my_ip" {
-  description = "Your IP in CIDR form for bastion SSH, e.g. 49.207.10.5/32"
-  type        = string
+variable "allowed_ssh_cidrs" {
+  description = "List of IPs in CIDR form allowed to SSH to bastion"
+  type        = list(string)
 }
 
 variable "db_password" {

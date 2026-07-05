@@ -15,11 +15,11 @@ resource "aws_security_group" "bastion" {
   vpc_id      = var.vpc_id
 
   ingress {
-    description = "SSH from my IP"
+    description = "SSH from allowed IP"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = [var.my_ip]
+    cidr_blocks = var.allowed_ssh_cidrs
   }
 
   egress {
@@ -58,6 +58,21 @@ resource "aws_security_group" "app" {
     description = "Node exporter for Prometheus"
     from_port   = 9100
     to_port     = 9100
+    protocol    = "tcp"
+    cidr_blocks = ["10.0.0.0/16"]
+  }
+ingress {
+    description = "Grafana web UI"
+    from_port   = 3000
+    to_port     = 3000
+    protocol    = "tcp"
+    cidr_blocks = ["10.0.0.0/16"]
+  }
+
+  ingress {
+    description = "Prometheus web UI"
+    from_port   = 9090
+    to_port     = 9090
     protocol    = "tcp"
     cidr_blocks = ["10.0.0.0/16"]
   }

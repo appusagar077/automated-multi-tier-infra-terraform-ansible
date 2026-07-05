@@ -13,7 +13,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "sagar-terraform-state-bucket" # change to your bucket name
+    bucket         = "sagar-tf-state-1783173634" # change to your bucket name
     key            = "auto-infra/dev/terraform.tfstate"
     region         = "ap-south-1"
     dynamodb_table = "terraform-locks"
@@ -24,3 +24,4 @@ terraform {
 provider "aws" {
   region = var.aws_region
 }
+

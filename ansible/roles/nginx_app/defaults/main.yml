@@ -1,6 +1,6 @@
 ---
 app_name: todo-app
-app_repo_url: "https://github.com/sagar-smanjunath/todo-app.git"
+app_repo_url: "https://github.com/appusagar077/nodejs-aws-ecs-deployment.git"
 app_dir: /opt/todo-app
-app_entrypoint: index.js
-app_port: 3000
+app_entrypoint: app.js
+app_port: 8000

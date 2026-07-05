@@ -1,0 +1,7 @@
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.pem
+ansible/inventory/hosts.ini
+ansible-run*.log
+*.tfvars

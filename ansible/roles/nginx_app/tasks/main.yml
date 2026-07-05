@@ -13,7 +13,7 @@
   git:
     repo: "{{ app_repo_url }}"
     dest: "{{ app_dir }}"
-    version: main
+    version: master
     force: yes
 
 - name: Install app dependencies

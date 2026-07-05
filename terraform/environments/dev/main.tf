@@ -8,7 +8,7 @@ module "ec2" {
   public_subnet_id   = module.vpc.public_subnet_ids[0]
   private_subnet_ids = module.vpc.private_subnet_ids
   key_name           = var.key_name
-  my_ip              = var.my_ip
+  allowed_ssh_cidrs  = var.allowed_ssh_cidrs
 }
 
 module "alb" {

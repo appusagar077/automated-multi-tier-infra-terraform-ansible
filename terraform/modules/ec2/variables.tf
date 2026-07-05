@@ -29,7 +29,7 @@ variable "app_server_count" {
   default = 2
 }
 
-variable "my_ip" {
-  description = "Your IP in CIDR form, for SSH to bastion. e.g. 1.2.3.4/32"
-  type        = string
+variable "allowed_ssh_cidrs" {
+  description = "List of IPs in CIDR form allowed to SSH to bastion"
+  type        = list(string)
 }
